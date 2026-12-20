@@ -41,7 +41,7 @@ for (const app of APPS) {
     .replace(/<bt:Url id="Url" DefaultValue="[^"]*"\/>/, `<bt:Url id="Url" DefaultValue="${SITE_URL}/"/>`)
     .replace(/<SupportUrl DefaultValue="[^"]*"\/>/, `<SupportUrl DefaultValue="${REPO}/issues"/>`)
     .replaceAll(`https://localhost:${app.port}`, `${SITE_URL}/${app.id}`)
-    .replace(/<Version>[^<]*<\/Version>/, `<Version>${version}.0</Version>`);
+    .replace(/<Version>[^<]*<\/Version>/, `<Version>1.${version}</Version>`);
   if (prod.includes("localhost")) throw new Error(`${app.id}: manifest still mentions localhost`);
 
   const file = path.join(site, "manifests", `${app.id}.manifest.xml`);
