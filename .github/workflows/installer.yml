@@ -1,0 +1,108 @@
+name: Build Installers
+
+on:
+  push:
+    branches:
+      - feature/installer-packaging
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Build Windows MSI
+    runs-on: windows-latest
+
+    env:
+      DOTNET_ROLL_FORWARD: Major
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Install WiX Toolset
+        shell: pwsh
+        run: |
+          $WixPath = Join-Path $env:RUNNER_TEMP "wix"
+          dotnet tool install wix --tool-path "$WixPath" --version 5.0.2
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+          $WixPath | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Verify WiX version
+        run: wix --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build Office add-ins
+        run: npm run build:site
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: Build MSI installer
+        shell: pwsh
+        run: ./tools/installer/windows/build-msi.ps1
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v6
+        with:
+          name: open-officeui-windows
+          path: dist/installers/*.msi
+          if-no-files-found: error
+
+  macos:
+    name: Build macOS PKG
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build Office add-ins
+        run: npm run build:site
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: Build PKG installer
+        run: bash tools/installer/macos/build-pkg.sh
+
+      - name: Upload macOS installer
+        uses: actions/upload-artifact@v6
+        with:
+          name: open-officeui-macos
+          path: dist/installers/*.pkg
+          if-no-files-found: error

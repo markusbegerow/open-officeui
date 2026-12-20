@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <Package
+    Name="Open OfficeUI"
+    Manufacturer="Markus Begerow"
+    Version="$(var.ProductVersion)"
+    UpgradeCode="8B05C1DE-7183-4E9E-B693-4D75F6E2A910"
+    Scope="perMachine"
+    Language="1033"
+    Compressed="yes">
+
+    <MajorUpgrade
+      DowngradeErrorMessage="A newer version of Open OfficeUI is already installed." />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <Property
+      Id="ARPURLINFOABOUT"
+      Value="https://www.markus-begerow.de/tools/open-officeui/" />
+
+    <Property
+      Id="ARPHELPLINK"
+      Value="https://markusbegerow.github.io/open-officeui/" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+
+      <Directory Id="INSTALLFOLDER" Name="Open OfficeUI">
+
+        <Component Id="InstallationGuide" Guid="*">
+          <File
+            Id="InstallInstructions"
+            Source="$(var.ProjectDir)\tools\installer\INSTALL.txt"
+            KeyPath="yes" />
+        </Component>
+
+        <Directory Id="ManifestFolder" Name="manifests">
+
+          <Component Id="WordManifest" Guid="*">
+            <File
+              Source="$(var.SiteDir)\manifests\word.manifest.xml"
+              KeyPath="yes" />
+          </Component>
+
+          <Component Id="ExcelManifest" Guid="*">
+            <File
+              Source="$(var.SiteDir)\manifests\excel.manifest.xml"
+              KeyPath="yes" />
+          </Component>
+
+          <Component Id="OutlookManifest" Guid="*">
+            <File
+              Source="$(var.SiteDir)\manifests\outlook.manifest.xml"
+              KeyPath="yes" />
+          </Component>
+
+          <Component Id="PowerPointManifest" Guid="*">
+            <File
+              Source="$(var.SiteDir)\manifests\powerpoint.manifest.xml"
+              KeyPath="yes" />
+          </Component>
+
+        </Directory>
+
+        <Directory Id="LicenseFolder" Name="licenses">
+
+          <Component Id="ProjectLicense" Guid="*">
+            <File
+              Source="$(var.SiteDir)\LICENSE"
+              KeyPath="yes" />
+          </Component>
+
+          <Component Id="ThirdPartyNotices" Guid="*">
+            <File
+              Source="$(var.SiteDir)\THIRD_PARTY_NOTICES.md"
+              KeyPath="yes" />
+          </Component>
+
+        </Directory>
+
+      </Directory>
+
+    </StandardDirectory>
+
+    <Feature Id="MainFeature" Title="Open OfficeUI" Level="1">
+
+      <ComponentRef Id="InstallationGuide" />
+      <ComponentRef Id="WordManifest" />
+      <ComponentRef Id="ExcelManifest" />
+      <ComponentRef Id="OutlookManifest" />
+      <ComponentRef Id="PowerPointManifest" />
+      <ComponentRef Id="ProjectLicense" />
+      <ComponentRef Id="ThirdPartyNotices" />
+
+    </Feature>
+
+  </Package>
+
+</Wix>
