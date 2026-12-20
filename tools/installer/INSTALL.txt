@@ -1,0 +1,125 @@
+OPEN OFFICEUI
+Microsoft Office Add-ins
+Copyright (c) 2026 Markus Begerow
+
+==================================================
+1. REQUIREMENTS
+==================================================
+
+- Microsoft Word, Excel, Outlook or PowerPoint
+- A running Open WebUI server
+- HTTPS access to the Open WebUI server
+- A valid Open WebUI user account
+- Permission to install custom Office add-ins
+
+==================================================
+2. INSTALLATION
+==================================================
+
+The installation package provides production
+manifest files for the following applications:
+
+- Word
+- Excel
+- Outlook
+- PowerPoint
+
+The manifest files are located in the manifests
+directory.
+
+For Word, Excel and PowerPoint, use the supported
+custom add-in installation method for your Office
+version and platform.
+
+For Outlook, open:
+
+https://aka.ms/olksideload
+
+Select My Add-ins, locate Custom Add-ins and
+choose Add from File.
+
+Select the corresponding XML manifest.
+
+Organizations can deploy the manifests through
+the Microsoft 365 Admin Center (Integrated Apps).
+
+Official installation page:
+
+https://markusbegerow.github.io/open-officeui/
+
+==================================================
+3. SERVER CONFIGURATION
+==================================================
+
+The Open WebUI server must be reachable over HTTPS.
+
+Add the following origin to the existing
+CORS_ALLOW_ORIGIN configuration:
+
+https://markusbegerow.github.io
+
+Preserve existing allowed origins.
+
+==================================================
+4. GETTING STARTED
+==================================================
+
+Open the corresponding Microsoft Office application.
+Open Open OfficeUI from the ribbon.
+Enter your Open WebUI server URL.
+Sign in with your Open WebUI account.
+Select a model and start chatting.
+
+==================================================
+5. PRIVACY AND SECURITY
+==================================================
+
+Chat requests are sent directly to the configured
+Open WebUI server.
+
+Authentication tokens, settings and chat history
+are currently stored unencrypted in local browser
+storage.
+
+This experimental software is not recommended
+for production use with confidential documents.
+
+==================================================
+6. UNINSTALLATION
+==================================================
+
+Remove the registered add-ins using the supported
+removal method in Microsoft Office.
+
+On Windows, the local installation package can
+then be removed through Windows Settings.
+
+Removing the installation package does not
+automatically unregister add-ins from Office
+or remove locally stored chat history.
+
+==================================================
+7. LICENSE
+==================================================
+
+Markus Begerow Software License v1.0 (MBSL)
+
+Open OfficeUI is source-available software.
+
+The project license and third-party notices
+are included in the licenses directory.
+
+==================================================
+8. SOURCE CODE AND SUPPORT
+==================================================
+
+Repository:
+https://github.com/markusbegerow/open-officeui
+
+Issues:
+https://github.com/markusbegerow/open-officeui/issues
+
+Website:
+https://www.markus-begerow.de/tools/open-officeui/
+
+==================================================
