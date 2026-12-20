@@ -5,21 +5,21 @@
            xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
            xsi:type="MailApp">
   <Id>6f1d2a54-3b7e-4c1a-9d52-0a8e7c3b1f04</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.0.0.1</Version>
   <ProviderName>Markus Begerow</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="Open OfficeUI"/>
   <Description DefaultValue="KI-Assistent für Outlook auf Basis Ihres Open-WebUI-Servers"><Override Locale="en-US" Value="AI assistant for Outlook, powered by your own Open WebUI server"/></Description>
-  <IconUrl DefaultValue="https://localhost:3001/icon-32.png"/>
-  <HighResolutionIconUrl DefaultValue="https://localhost:3001/icon-64.png"/>
-  <SupportUrl DefaultValue="https://localhost:3001"/>
-  <AppDomains><AppDomain>https://localhost:3001</AppDomain></AppDomains>
+  <IconUrl DefaultValue="https://localhost:4713/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://localhost:4713/icon-64.png"/>
+  <SupportUrl DefaultValue="https://localhost:4713"/>
+  <AppDomains><AppDomain>https://localhost:4713</AppDomain></AppDomains>
   <Hosts><Host Name="Mailbox"/></Hosts>
   <Requirements><Sets><Set Name="Mailbox" MinVersion="1.5"/></Sets></Requirements>
   <FormSettings>
     <Form xsi:type="ItemRead">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://localhost:3001/index.html"/>
+        <SourceLocation DefaultValue="https://localhost:4713/index.html"/>
         <RequestedHeight>250</RequestedHeight>
       </DesktopSettings>
     </Form>
@@ -80,12 +80,12 @@
     </Hosts>
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon16" DefaultValue="https://localhost:3001/icon-16.png"/>
-        <bt:Image id="Icon32" DefaultValue="https://localhost:3001/icon-32.png"/>
-        <bt:Image id="Icon80" DefaultValue="https://localhost:3001/icon-80.png"/>
+        <bt:Image id="Icon16" DefaultValue="https://localhost:4713/icon-16.png"/>
+        <bt:Image id="Icon32" DefaultValue="https://localhost:4713/icon-32.png"/>
+        <bt:Image id="Icon80" DefaultValue="https://localhost:4713/icon-80.png"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="PaneUrl" DefaultValue="https://localhost:3001/index.html"/>
+        <bt:Url id="PaneUrl" DefaultValue="https://localhost:4713/index.html"/>
       </bt:Urls>
       <bt:ShortStrings><bt:String id="Title" DefaultValue="Open OfficeUI"/></bt:ShortStrings>
       <bt:LongStrings><bt:String id="Desc" DefaultValue="KI-Assistent öffnen"><bt:Override Locale="en-US" Value="Open AI assistant"/></bt:String></bt:LongStrings>

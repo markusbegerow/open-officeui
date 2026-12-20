@@ -3,7 +3,7 @@ import { LINKS } from "./links";
 import logo from "./logo.png";
 import type { T } from "./i18n";
 
-export const VERSION = "1.0.0";
+export const VERSION = "0.0.1";
 
 type UpdateState =
   | { kind: "idle" }

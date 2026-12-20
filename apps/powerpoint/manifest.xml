@@ -5,17 +5,17 @@
            xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
            xsi:type="TaskPaneApp">
   <Id>6f1d2a54-3b7e-4c1a-9d52-0a8e7c3b1f03</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.0.0.1</Version>
   <ProviderName>Markus Begerow</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="Open OfficeUI"/>
   <Description DefaultValue="KI-Assistent für PowerPoint auf Basis Ihres Open-WebUI-Servers"><Override Locale="en-US" Value="AI assistant for PowerPoint, powered by your own Open WebUI server"/></Description>
-  <IconUrl DefaultValue="https://localhost:3003/icon-32.png"/>
-  <HighResolutionIconUrl DefaultValue="https://localhost:3003/icon-64.png"/>
-  <SupportUrl DefaultValue="https://localhost:3003"/>
-  <AppDomains><AppDomain>https://localhost:3003</AppDomain></AppDomains>
+  <IconUrl DefaultValue="https://localhost:4714/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://localhost:4714/icon-64.png"/>
+  <SupportUrl DefaultValue="https://localhost:4714"/>
+  <AppDomains><AppDomain>https://localhost:4714</AppDomain></AppDomains>
   <Hosts><Host Name="Presentation"/></Hosts>
-  <DefaultSettings><SourceLocation DefaultValue="https://localhost:3003/index.html"/></DefaultSettings>
+  <DefaultSettings><SourceLocation DefaultValue="https://localhost:4714/index.html"/></DefaultSettings>
   <Permissions>ReadWriteDocument</Permissions>
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
     <Hosts>
@@ -56,13 +56,13 @@
     </Hosts>
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon16" DefaultValue="https://localhost:3003/icon-16.png"/>
-        <bt:Image id="Icon32" DefaultValue="https://localhost:3003/icon-32.png"/>
-        <bt:Image id="Icon80" DefaultValue="https://localhost:3003/icon-80.png"/>
+        <bt:Image id="Icon16" DefaultValue="https://localhost:4714/icon-16.png"/>
+        <bt:Image id="Icon32" DefaultValue="https://localhost:4714/icon-32.png"/>
+        <bt:Image id="Icon80" DefaultValue="https://localhost:4714/icon-80.png"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="PaneUrl" DefaultValue="https://localhost:3003/index.html"/>
-        <bt:Url id="Url" DefaultValue="https://localhost:3003"/>
+        <bt:Url id="PaneUrl" DefaultValue="https://localhost:4714/index.html"/>
+        <bt:Url id="Url" DefaultValue="https://localhost:4714"/>
       </bt:Urls>
       <bt:ShortStrings><bt:String id="Title" DefaultValue="Open OfficeUI"/></bt:ShortStrings>
       <bt:LongStrings><bt:String id="Desc" DefaultValue="KI-Assistent öffnen"><bt:Override Locale="en-US" Value="Open AI assistant"/></bt:String></bt:LongStrings>

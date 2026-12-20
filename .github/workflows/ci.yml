@@ -17,8 +17,20 @@ jobs:
         with:
           node-version: 24
           cache: npm
+
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      # builds all four add-ins and validates the production manifests
+
+      # Builds all four add-ins and validates the production manifests
       - run: npm run build:site
+
+      # Verifies that license documentation is included in the production build
+      - name: Verify license files
+        run: |
+          test -s LICENSE
+          test -s THIRD_PARTY_NOTICES.md
+          test -s site/LICENSE
+          test -s site/THIRD_PARTY_NOTICES.md
+          cmp LICENSE site/LICENSE
+          cmp THIRD_PARTY_NOTICES.md site/THIRD_PARTY_NOTICES.md

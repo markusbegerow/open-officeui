@@ -14,10 +14,10 @@ const REPO = "https://github.com/markusbegerow/open-officeui";
 const version = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version;
 
 const APPS = [
-  { id: "word", port: 3000, name: "Word" },
-  { id: "outlook", port: 3001, name: "Outlook" },
-  { id: "excel", port: 3002, name: "Excel" },
-  { id: "powerpoint", port: 3003, name: "PowerPoint" },
+  { id: "word", port: 4711, name: "Word" },
+  { id: "outlook", port: 4713, name: "Outlook" },
+  { id: "excel", port: 4712, name: "Excel" },
+  { id: "powerpoint", port: 4714, name: "PowerPoint" },
 ];
 
 // one command string (all parts are constants or validated above), so no args are passed with shell: true
@@ -41,7 +41,7 @@ for (const app of APPS) {
     .replace(/<bt:Url id="Url" DefaultValue="[^"]*"\/>/, `<bt:Url id="Url" DefaultValue="${SITE_URL}/"/>`)
     .replace(/<SupportUrl DefaultValue="[^"]*"\/>/, `<SupportUrl DefaultValue="${REPO}/issues"/>`)
     .replaceAll(`https://localhost:${app.port}`, `${SITE_URL}/${app.id}`)
-    .replace(/<Version>[^<]*<\/Version>/, `<Version>${version}.0</Version>`);
+    .replace(/<Version>[^<]*<\/Version>/, `<Version>1.${version}</Version>`);
   if (prod.includes("localhost")) throw new Error(`${app.id}: manifest still mentions localhost`);
 
   const file = path.join(site, "manifests", `${app.id}.manifest.xml`);
@@ -51,6 +51,9 @@ for (const app of APPS) {
 
 fs.copyFileSync(path.join(root, "assets/logo/logo-256.png"), path.join(site, "logo.png"));
 fs.writeFileSync(path.join(site, ".nojekyll"), "");
+for (const file of ["LICENSE", "THIRD_PARTY_NOTICES.md"]) {
+  fs.copyFileSync(path.join(root, file), path.join(site, file));
+}
 fs.mkdirSync(path.join(site, "screenshots"), { recursive: true });
 for (const f of ["sign-in.png", "chat-light.png", "chat-dark.png"]) {
   fs.copyFileSync(path.join(root, "docs/screenshots", f), path.join(site, "screenshots", f));
@@ -58,13 +61,13 @@ for (const f of ["sign-in.png", "chat-light.png", "chat-dark.png"]) {
 
 const origin = new URL(SITE_URL).origin;
 const RELEASES = `${REPO}/releases/latest`;
-const LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html";
+const LICENSE_URL = `${REPO}/blob/main/LICENSE`;
 const today = new Date().toISOString().slice(0, 10);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const TITLE = "Open OfficeUI - Open WebUI add-ins for Word, Outlook, Excel and PowerPoint";
 const DESCRIPTION =
-  "Free, open-source Office add-ins that connect Word, Outlook, Excel and PowerPoint to your self-hosted Open WebUI server. No cloud middleman.";
+  "Free, source-available Office add-ins that connect Word, Outlook, Excel and PowerPoint to your self-hosted Open WebUI server. No cloud middleman.";
 const FEATURES = [
   "Streaming chat with your own Open WebUI server",
   "Markdown rendering of replies",
@@ -90,8 +93,8 @@ const FAQ = [
     a: `Microsoft Office, an Open WebUI server reachable over HTTPS, and the add-in origin ${origin} added to the server's CORS_ALLOW_ORIGIN setting.`,
   },
   {
-    q: "Is Open OfficeUI free and open source?",
-    a: `Yes. It is free and released under the GPL-3.0 licence. The source code is on GitHub at ${REPO}.`,
+    q: "Is Open OfficeUI free and source-available?",
+    a: `Yes. Open OfficeUI is free for personal and commercial use under the Markus Begerow Software License v1.0 (MBSL). Modification and redistribution are permitted subject to the license conditions. Branding changes are permitted for deployments or distributions with up to 50 end users in any rolling 30-day period, or with prior written permission or an applicable enterprise license. The source code is on GitHub at ${REPO}.`,
   },
   {
     q: "Where is my data stored?",
@@ -212,7 +215,7 @@ ${jsonLd}
   <main>
     <section>
       <h2>What is Open OfficeUI?</h2>
-      <p>Open OfficeUI is a free, open-source (GPL-3.0) set of Office task-pane add-ins that connect Word, Outlook, Excel and PowerPoint to your own Open WebUI server, with no cloud middleman.</p>
+      <p>Open OfficeUI is a free, source-available (MBSL v1.0) set of Office task-pane add-ins that connect Word, Outlook, Excel and PowerPoint to your own Open WebUI server, with no cloud middleman.</p>
       <ul>
         ${featureItems}
       </ul>
@@ -263,6 +266,7 @@ ${jsonLd}
 
   <footer>
     <p><a href="${REPO}">Source code, documentation and issues on GitHub</a></p>
+    <p><a href="LICENSE">MBSL v1.0</a> | <a href="THIRD_PARTY_NOTICES.md">Third-party notices</a></p>
   </footer>
 </body>
 </html>
@@ -308,7 +312,7 @@ fs.writeFileSync(
 
 > ${DESCRIPTION}
 
-Open OfficeUI is a set of four Microsoft Office task-pane add-ins (Word, Outlook, Excel, PowerPoint) that chat with a self-hosted Open WebUI server. Free and open source under GPL-3.0. Current version: ${version}.
+Open OfficeUI is a set of four Microsoft Office task-pane add-ins (Word, Outlook, Excel, PowerPoint) that chat with a self-hosted Open WebUI server. Free and source-available under MBSL v1.0. Current version: ${version}.
 
 ## Install
 - [Install page](${SITE_URL}/): manifest downloads and setup steps
@@ -318,7 +322,8 @@ ${APPS.map((a) => `- [${a.name} manifest](${SITE_URL}/manifests/${a.id}.manifest
 ## Project
 - [Source code and documentation](${REPO})
 - [Issues](${REPO}/issues)
-- [License: GPL-3.0](${LICENSE_URL})
+- [License: MBSL v1.0](${LICENSE_URL})
+- [Third-party notices](${SITE_URL}/THIRD_PARTY_NOTICES.md)
 `,
 );
 

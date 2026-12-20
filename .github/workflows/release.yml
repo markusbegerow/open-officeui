@@ -1,7 +1,8 @@
 name: Release
 
-# Push a tag like v1.0.1 (after bumping "version" in package.json and VERSION in
-# packages/ui/src/AboutTab.tsx). Attaches the production manifests to a GitHub release.
+# Push a tag like v0.0.1 (after bumping "version" in package.json and VERSION in
+# packages/ui/src/AboutTab.tsx).
+# Attaches production manifests and license documentation to a GitHub release.
 
 on:
   push:
@@ -30,15 +31,34 @@ jobs:
           fi
 
       - run: npm run typecheck
-      # includes a test that VERSION in AboutTab.tsx matches package.json
+
+      # Includes a test that VERSION in AboutTab.tsx matches package.json
       - run: npm test
-      # SITE_URL must match what the Pages workflow deploys, or the manifests point to the wrong place
+
+      # SITE_URL must match the Pages deployment
       - run: npm run build:site
         env:
           SITE_URL: ${{ vars.SITE_URL }}
 
-      - name: Zip the manifests
-        run: (cd site/manifests && zip -q ../../open-officeui-manifests.zip *.xml)
+      - name: Verify license files
+        run: |
+          test -s LICENSE
+          test -s THIRD_PARTY_NOTICES.md
+          test -s site/LICENSE
+          test -s site/THIRD_PARTY_NOTICES.md
+          cmp LICENSE site/LICENSE
+          cmp THIRD_PARTY_NOTICES.md site/THIRD_PARTY_NOTICES.md
+
+      - name: Package manifests and license documentation
+        run: |
+          mkdir -p release
+          cp site/manifests/*.xml release/
+          cp LICENSE release/LICENSE.txt
+          cp THIRD_PARTY_NOTICES.md release/
+          if [ -d site/licenses ]; then
+            cp -R site/licenses release/
+          fi
+          (cd release && zip -qr ../open-officeui-manifests.zip .)
 
       - name: Create the release
         env:
@@ -47,4 +67,7 @@ jobs:
           gh release create "${GITHUB_REF_NAME}" \
             --title "${GITHUB_REF_NAME}" \
             --generate-notes \
-            open-officeui-manifests.zip site/manifests/*.xml
+            open-officeui-manifests.zip \
+            site/manifests/*.xml \
+            release/LICENSE.txt \
+            release/THIRD_PARTY_NOTICES.md

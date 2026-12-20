@@ -17,5 +17,5 @@ const https = fs.existsSync(path.join(certDir, "localhost.key"))
 
 export default defineConfig({
   plugins: [react(), cspPlugin()],
-  server: { port: 3000, https },
+  server: { port: 4711, https },
 });
