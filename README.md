@@ -9,7 +9,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![Open WebUI Compatible](https://img.shields.io/badge/Open%20WebUI-Compatible-000000?style=for-the-badge)
-![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)
+[![License: MBSL 1.0](https://img.shields.io/badge/License-MBSL%201.0-blue.svg)](LICENSE)
 
 **Your self-hosted Open WebUI, right inside Word, Outlook, Excel and PowerPoint**
 
@@ -197,7 +197,32 @@ Contributions are welcome!
 
 ## License
 
-This project is licensed under the **GPL-3.0** - see [`LICENSE`](LICENSE) for the full text.
+Open OfficeUI is source-available software licensed under the **Markus Begerow Software License v1.0 (MBSL)**.
+
+The license permits:
+
+- Free personal and commercial use
+- Modification and further development
+- Redistribution in source and binary forms
+- Enterprise and institutional deployment without a general user limit
+
+All use, modification, and redistribution must comply with the applicable license conditions, including the branding requirements.
+
+### Enterprise & White-Label Licensing
+
+Custom licensing arrangements, enterprise licenses, and extended branding permissions are available upon request.
+
+For licensing inquiries, please visit:
+
+https://www.markus-begerow.de/
+
+### Third-Party Components
+
+Third-party components remain subject to their respective licenses and copyright notices.
+
+Previously released versions remain subject to their original licenses.
+
+See the [LICENSE](LICENSE) file for the complete license terms.
 
 ## Acknowledgments
 
