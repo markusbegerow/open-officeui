@@ -9,7 +9,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![Open WebUI Compatible](https://img.shields.io/badge/Open%20WebUI-Compatible-000000?style=for-the-badge)
-![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)
+[![License: MBSL 1.0](https://img.shields.io/badge/License-MBSL%201.0-blue?style=for-the-badge)](LICENSE)
 
 **Your self-hosted Open WebUI, right inside Word, Outlook, Excel and PowerPoint**
 
@@ -66,12 +66,12 @@ The pane is shown here in Word, with fictional content and a mocked server.
 
 ## The four add-ins
 
-| Add-in | Port | What the host-specific part does |
+| Add-in | Development port | What the host-specific part does |
 | --- | --- | --- |
-| Word | 3000 | Reads the selection or the document body; inserts at the cursor or replaces the selection |
-| Outlook | 3001 | In compose mode writes into the mail body; when reading a mail it can only open a reply form |
-| Excel | 3002 | Exchanges data as tab-separated text, one row per line, for reading the selection and for writing the reply |
-| PowerPoint | 3003 | Insert adds a new last slide with a text box; replace changes the selected text. Reading all slides' text is the least verified path |
+| Word | 4711 | Reads the selection or the document body; inserts at the cursor or replaces the selection |
+| Outlook | 4713 | In compose mode writes into the mail body; when reading a mail it can only open a reply form |
+| Excel | 4712 | Exchanges data as tab-separated text, one row per line, for reading the selection and for writing the reply |
+| PowerPoint | 4714 | Insert adds a new last slide with a text box; replace changes the selected text. Reading all slides' text is the least verified path |
 
 ## Installation
 
@@ -93,7 +93,7 @@ The add-ins are hosted on GitHub Pages; you only need a manifest file.
   CORS_ALLOW_ORIGIN=https://markusbegerow.github.io
   ```
 
-  Only the origin, without a path. For development add the local ones: `https://localhost:3000;https://localhost:3001;https://localhost:3002;https://localhost:3003`.
+  Only the origin, without a path. For development add the local ones: `https://localhost:4711;https://localhost:4713;https://localhost:4712;https://localhost:4714`.
 - For development only: Node 24 and npm 11
 
 ## Running in Office (development)
@@ -170,7 +170,9 @@ Hosting and releases run on GitHub Actions (`.github/workflows/`):
 - `pages.yml` deploys `site/` to GitHub Pages on every push to `main`. One-time setup: repository *Settings → Pages → Source: GitHub Actions*.
 - `release.yml` runs on a tag `vX.Y.Z` and attaches the production manifests to a GitHub release.
 
-To publish a version: raise `version` in the root `package.json` **and** `VERSION` in `packages/ui/src/AboutTab.tsx` (a test checks they match; the manifest version must be at least 1.0.0), merge to `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`. The About tab's update hint reads the latest release.
+To publish a version: raise `version` in the root `package.json` **and** `VERSION` in `packages/ui/src/AboutTab.tsx` (a test checks they match; verify that the generated four-part manifest version passes validation), merge to `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`. The About tab's update hint reads the latest release.
+
+The site build also copies `LICENSE` and `THIRD_PARTY_NOTICES.md` into `site/`.
 
 The production manifests are generated from the development ones in `apps/*/manifest.xml` by replacing `https://localhost:<port>` with `<SITE_URL>/<app>`. `SITE_URL` defaults to `https://markusbegerow.github.io/open-officeui`; to serve from a custom domain, set the repository variable `SITE_URL` (users then need new manifests and the new CORS origin). The built pages carry a Content-Security-Policy meta tag; if a pane stays blank in Office, build with `SITE_CSP=off` to rule it out.
 
@@ -197,7 +199,16 @@ Contributions are welcome!
 
 ## License
 
-This project is licensed under the **GPL-3.0** - see [`LICENSE`](LICENSE) for the full text.
+Open OfficeUI is **source-available software** licensed under the **Markus Begerow Software License v1.0 (MBSL)**. See [`LICENSE`](LICENSE) for the full terms.
+
+- Personal and commercial use is permitted free of charge, subject to the license terms.
+- Modification and redistribution are permitted subject to the license conditions.
+- Original project branding must be retained unless an exception under the license applies. Branding changes are permitted for deployments or distributions with no more than 50 end users within any rolling 30-day period, or with prior written permission or an applicable enterprise license.
+- The 50-user threshold applies to branding changes, not to general use.
+- Third-party components retain their respective licenses. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- Previously distributed versions remain subject to their original license terms.
+
+For enterprise licensing and white-label arrangements, visit [markus-begerow.de](https://www.markus-begerow.de/).
 
 ## Acknowledgments
 
