@@ -2,24 +2,37 @@ name: Release
 
 # Push a tag like v0.0.1 (after bumping "version" in package.json and VERSION in
 # packages/ui/src/AboutTab.tsx).
-# Attaches production manifests and license documentation to a GitHub release.
+# Builds native installers and attaches production manifests,
+# license documentation and installers to a GitHub release.
 
 on:
   push:
     tags: ["v*"]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
+  installers:
+    name: Build native installers
+    uses: ./.github/workflows/installer.yml
+
   release:
+    name: Publish GitHub release
+    needs: installers
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
+
       - run: npm ci
 
       - name: Tag must match the package version
@@ -55,19 +68,51 @@ jobs:
           cp site/manifests/*.xml release/
           cp LICENSE release/LICENSE.txt
           cp THIRD_PARTY_NOTICES.md release/
+          cp tools/installer/INSTALL.txt release/
+
           if [ -d site/licenses ]; then
             cp -R site/licenses release/
           fi
+
           (cd release && zip -qr ../open-officeui-manifests.zip .)
+
+      - name: Download Windows MSI
+        uses: actions/download-artifact@v6
+        with:
+          name: open-officeui-windows
+          path: release/installers/windows
+
+      - name: Download macOS PKG
+        uses: actions/download-artifact@v6
+        with:
+          name: open-officeui-macos
+          path: release/installers/macos
+
+      - name: Verify installer artifacts
+        run: |
+          version="$(node -p "require('./package.json').version")"
+
+          test -s "release/installers/windows/Open-OfficeUI-${version}-x64.msi"
+          test -s "release/installers/macos/Open-OfficeUI-${version}-macos.pkg"
+          test -s open-officeui-manifests.zip
+
+          ls -lh release/installers/windows/
+          ls -lh release/installers/macos/
 
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          version="$(node -p "require('./package.json').version")"
+
           gh release create "${GITHUB_REF_NAME}" \
+            --verify-tag \
             --title "${GITHUB_REF_NAME}" \
             --generate-notes \
             open-officeui-manifests.zip \
             site/manifests/*.xml \
             release/LICENSE.txt \
-            release/THIRD_PARTY_NOTICES.md
+            release/THIRD_PARTY_NOTICES.md \
+            release/INSTALL.txt \
+            "release/installers/windows/Open-OfficeUI-${version}-x64.msi" \
+            "release/installers/macos/Open-OfficeUI-${version}-macos.pkg"
