@@ -8,3 +8,11 @@ site
 Thumbs.db
 *.tsbuildinfo
 coverage
+# Generated installer artifacts
+/dist/installers/
+*.msi
+*.pkg
+*.wixpdb
+
+# macOS metadata
+.DS_Store
