@@ -40,9 +40,26 @@ for (const app of APPS) {
   const prod = dev
     .replace(/<bt:Url id="Url" DefaultValue="[^"]*"\/>/, `<bt:Url id="Url" DefaultValue="${SITE_URL}/"/>`)
     .replace(/<SupportUrl DefaultValue="[^"]*"\/>/, `<SupportUrl DefaultValue="${REPO}/issues"/>`)
+
+    // AppDomain must contain an origin only, without a URL path.
+    .replaceAll(
+      `<AppDomain>https://localhost:${app.port}</AppDomain>`,
+      `<AppDomain>${new URL(SITE_URL).origin}</AppDomain>`
+    )
+
     .replaceAll(`https://localhost:${app.port}`, `${SITE_URL}/${app.id}`)
     .replace(/<Version>[^<]*<\/Version>/, `<Version>1.${version}</Version>`);
-  if (prod.includes("localhost")) throw new Error(`${app.id}: manifest still mentions localhost`);
+
+  if (prod.includes("localhost")) {
+    throw new Error(`${app.id}: manifest still mentions localhost`);
+  }
+
+  // Reject invalid AppDomain values during the build.
+  for (const [, domain] of prod.matchAll(/<AppDomain>\s*([^<]+?)\s*<\/AppDomain>/g)) {
+    if (domain !== new URL(domain).origin) {
+      throw new Error(`${app.id}: invalid AppDomain: ${domain}`);
+    }
+  }
 
   const file = path.join(site, "manifests", `${app.id}.manifest.xml`);
   fs.writeFileSync(file, prod);
